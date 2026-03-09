@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass Terapia Manual - Dra. Andresa Augusto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --navy: #0d1b2a;
+            --navy-light: #1b263b;
+            --gold: #c9a227;
+            --gold-light: #e9c46a;
+            --cream: #f8f9fa;
+            --white: #ffffff;
+            --text: #2b2d42;
+            --gray: #8d99ae;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--navy);
+            color: var(--text);
+            overflow: hidden;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 50px 60px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide-header {
+            background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 25px 60px;
+            margin: -50px -60px 40px -60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+        
+        .slide-number {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+        
+        .cover {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .cover-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            margin-bottom: 25px;
+            color: var(--gold);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+        
+        .cover-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            margin-bottom: 35px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .cover-content .subtitle {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .instructor {
+            margin-top: 60px;
+            padding: 30px 50px;
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .instructor h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 700;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+        
+        h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+        
+        .content-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--gold);
+            margin-bottom: 25px;
+            transition: transform 0.3s;
+        }
+        
+        .content-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .content-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .content-box li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+        
+        .content-box li:before {
+            content: "✦";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .anatomy-img {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: 2px solid var(--gold-light);
+        }
+        
+        .anatomy-img img {
+            max-width: 100%;
+            max-height: 320px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--navy);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.1em;
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.3);
+        }
+        
+        .science-badge {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--gold);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85em;
+            margin-right: 12px;
+            font-weight: 700;
+        }
+        
+        .technique-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .tech-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--navy);
+            transition: all 0.3s;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+        
+        .tech-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .comparison-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .comparison-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            border: 4px solid;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        
+        .comparison-item.rasa {
+            border-color: #2a9d8f;
+        }
+        
+        .comparison-item.profunda {
+            border-color: #264653;
+        }
+        
+        .comparison-item h4 {
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .comparison-item.rasa h4 {
+            color: #2a9d8f;
+        }
+        
+        .comparison-item.profunda h4 {
+            color: #264653;
+        }
+        
+        .nav-buttons {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            border: none;
+            padding: 18px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            font-family: 'Lato', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .nav-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: scale(1.05);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+            transition: width 0.3s;
+            z-index: 1001;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            
+            .cover-content h1 {
+                font-size: 2.5em;
+            }
+            
+            .two-columns,
+            .comparison-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .technique-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide.active > * {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .fascia-layers {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .layer-box {
+            flex: 1;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .layer-box.superficial {
+            background: linear-gradient(135deg, #e9c46a 0%, #f4a261 100%);
+        }
+        
+        .layer-box.profunda {
+            background: linear-gradient(135deg, #264653 0%, #2a9d8f 100%);
+        }
+        
+        .layer-box.muscular {
+            background: linear-gradient(135deg, #6b4c7a 0%, #9b6b9e 100%);
+        }
+        
+        .layer-box h4 {
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .anatomy-points {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .anatomy-points h4 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        
+        .anatomy-points ol {
+            padding-left: 25px;
+        }
+        
+        .anatomy-points li {
+            margin-bottom: 12px;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+        
+        .sigla-box {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+            color: var(--navy);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-weight: 700;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        .mindmap-container {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+        
+        .mindmap-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--gold);
+        }
+        
+        .mindmap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .mindmap-item {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .mindmap-item h5 {
+            color: var(--navy);
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .mindmap-item p {
+            font-size: 0.95em;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        .decision-tree {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+        
+        .decision-step {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--cream);
+            border-radius: 15px;
+            border-left: 5px solid var(--gold);
+        }
+        
+        .decision-number {
+            background: var(--navy);
+            color: var(--gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 20px;
+            font-size: 1.2em;
+        }
+        
+        .decision-text {
+            flex: 1;
+            font-size: 1.1em;
+        }
+        
+        .arrow-down {
+            text-align: center;
+            font-size: 2em;
+            color: var(--gold);
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="presentation">
+        <!-- SLIDE 1: CAPA -->
+        <div class="slide cover active">
+            <div class="cover-content">
+                <h1>Terapia Manual</h1>
+                <h2>Do Básico ao Avançado</h2>
+                <p class="subtitle">Raciocínio Clínico & Prática Baseada em Evidências</p>
+                
+                <div style="margin: 50px 0; padding: 40px; background: rgba(255,255,255,0.08); border-radius: 20px; border: 1px solid var(--gold);">
+                    <p style="font-size: 1.4em; margin-bottom: 20px;">📅 2 Dias Intensivos | 09h às 18h</p>
+                    <p style="font-size: 1.2em;">☕ Coffee Break: 9h e 16h30 | 🍽️ Almoço: 12h-13h</p>
+                </div>
+                
+                <div class="instructor">
+                    <h3>Ministrante</h3>
+                    <p style="font-size: 1.4em; margin-top: 10px;">Dra. Andresa Augusto</p>
+                    <p style="margin-top: 8px;">Fisioterapeuta | CREFITO 40.9314-F</p>
+                    <p style="margin-top: 8px; color: var(--gold); font-size: 1.1em;">ASM Fisioterapia & ASM Gestão Clínica</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: O QUE É FÁSCIA -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Conceito Fundamental</div>
+                <div class="slide-number">02</div>
+            </div>
+            
+            <h2>O que é Fáscia?</h2>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="content-box">
+                        <h3>🕸️ Definição</h3>
+                        <p style="font-size: 1.15em; line-height: 1.7;">
+                            A <strong>fáscia</strong> é um tecido conjuntivo denso e elástico que envolve, 
+                            separa e conecta todos os órgãos, músculos, ossos e nervos do corpo. 
+                            Forma uma rede contínua do crânio aos pés, funcionando como um 
+                            <strong>sistema de comunicação estrutural</strong>.
+                        </p>
+                    </div>
+                    
+                    <div class="content-box">
+                        <h3>⚗️ Composição</h3>
+                        <ul>
+                            <li><strong>Colágeno (30%):</strong> Resistência e sustentação</li>
+                            <li><strong>Elastina (2%):</strong> Elasticidade e retorno</li>
+                            <li><strong>Matriz extracelular (68%):</strong> Lubrificação</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="anatomy-img">
+                        <img src="https://kimi-web-img.moonshot.cn/img/o.quizlet.com/6968a2fbc0e775f70bf6e15b611a9ba30f9c6190.jpg" alt="Camadas da pele e fáscia">
+                        <p style="margin-top: 15px; color: var(--gray); font-style: italic;">Camadas: pele → fáscia superficial → fáscia profunda → músculo</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <span class="science-badge">Evidência Científica</span>
+                A fáscia transmite força e informação em todo o corpo. Restrições fasciais podem gerar dor à distância (Schleip et al., 2012)
+            </div>
+        </div>
+
+        <!-- SLIDE 3: CAMADAS DA FÁSCIA -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Camadas Teciduais</div>
+                <div class="slide-number">03</div>
+            </div>
+            
+            <h2>Fáscia Superficial vs. Profunda</h2>
+            
+            <div class="fascia-layers">
+                <div class="layer-box superficial">
+                    <h4>🟠 FÁSCIA SUPERFICIAL</h4>
+                    <p style="font-size: 1em; line-height: 1.6;">
+                        • Localização: Abaixo da pele (hipoderme)<br>
+                        • Composição: Tecido adiposo + colágeno solto<br>
+                        • Função: Proteção, isolamento térmico<br>
+                        • Característica: Permite deslizamento da pele<br>
+                        • Inervação: Rica em vasos e nervos
+                    </p>
+                </div>
+                
+                <div class="layer-box profunda">
+                    <h4>🔵 FÁSCIA PROFUNDA</h4>
+                    <p style="font-size: 1em; line-height: 1.6;">
+                        • Localização: Acima dos músculos<br>
+                        • Composição: Densa, organizada, resistente<br>
+                        • Função: Transmite força entre músculos<br>
+                        • Característica: Forma compartimentos<br>
+                        • Estrutura: Epimísio, perimísio, endomísio
+                    </p>
+                </div>
+                
+                <div class="layer-box muscular">
+                    <h4>🟣 FÁSCIA MUSCULAR</h4>
+                    <p style="font-size: 1em; line-height: 1.6;">
+                        • Epimísio: Envolve o músculo todo<br>
+                        • Perimísio: Envolve feixes de fibras<br>
+                        • Endomísio: Envolve cada fibra<br>
+                        • Continuidade: Liga-se aos tendões<br>
+                        • Função: Proteção e contração eficiente
+                    </p>
+                </div>
+            </div>
+            
+            <div class="comparison-box">
+                <div class="comparison-item rasa">
+                    <h4>🟢 LIBERAÇÃO RASA (Superficial)</h4>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>Atua na <strong>fáscia superficial</strong></li>
+                        <li>Pressão leve: <strong>1-2/10</strong></li>
+                        <li>Técnica: Deslizamento da pele</li>
+                        <li>Objetivo: Preparar para profunda</li>
+                        <li>Efeito: Estimula circulação linfática</li>
+                        <li>Quando usar: Edema, cicatriz recente</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-item profunda">
+                    <h4>🔵 LIBERAÇÃO PROFUNDA</h4>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>Atua na <strong>fáscia profunda</strong></li>
+                        <li>Pressão forte: <strong>3-5/10</strong></li>
+                        <li>Técnica: Pressão sustentada até liberar</li>
+                        <li>Objetivo: Mobilizar camadas profundas</li>
+                        <li>Efeito: Libera aderências e restrições</li>
+                        <li>Quando usar: Aderências, ROM reduzido</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: MAPA MENTAL - QUANDO USAR -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Mapa Mental Clínico</div>
+                <div class="slide-number">04</div>
+            </div>
+            
+            <h2>Raciocínio Clínico: Quando Usar Cada Técnica?</h2>
+            
+            <div class="mindmap-container">
+                <div class="mindmap-title">🧠 Árvore de Decisão Terapêutica</div>
+                
+                <div class="mindmap-grid">
+                    <div class="mindmap-item">
+                        <h5>🟢 Liberação Rasa</h5>
+                        <p>• Edema ou linfedema<br>• Cicatriz recente (&lt;3 meses)<br>• Pós-operatório imediato<br>• Preparação para profunda<br>• Dor aguda intensa<br>• Pele aderida superficialmente</p>
+                    </div>
+                    
+                    <div class="mindmap-item">
+                        <h5>🔵 Liberação Profunda</h5>
+                        <p>• Aderências fasciais<br>• ROM reduzido crônico<br>• Dor referida miofascial<br>• Contraturas musculares<br>• Pós-cicatrização (&gt;3 meses)<br>• Restrição de movimento</p>
+                    </div>
+                    
+                    <div class="mindmap-item">
+                        <h5>🔴 Laserterapia</h5>
+                        <p>• Pontos-gatilho miofasciais<br>• Tendinopatias<br>• Inflamação aguda<br>• Cicatrização tecidual<br>• Dor neuropática<br>• Edema (baixa potência)</p>
+                    </div>
+                    
+                    <div class="mindmap-item">
+                        <h5>🟠 Ultrassom</h5>
+                        <p>• Tecidos profundos<br>• Tendinopatias crônicas<br>• Calcificações<br>• Capsulite adesiva<br>• 1 MHz: profundo (&gt;2cm)<br>• 3 MHz: superficial (&lt;2cm)</p>
+                    </div>
+                    
+                    <div class="mindmap-item">
+                        <h5>🟣 IASTM</h5>
+                        <p>• Fáscias superficiais<br>• Aderências cicatriciais<br>• Fascite plantar<br>• Banda iliotibial<br>• Tecido fibrosado<br>• Restrição de deslizamento</p>
+                    </div>
+                    
+                    <div class="mindmap-item">
+                        <h5>⚪ Tração Articular</h5>
+                        <p>• Compressão articular<br>• Espaço intra-articular<br>• Síndrome do desfiladeiro<br>• Hérnia discal sem compressão<br>• Artrose (mobilização suave)<br>• Preparação para manipulação</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <span class="science-badge">Regra de Ouro</span>
+                Sempre comece pela <strong>liberação rasa</strong> → depois <strong>profunda</strong> → finalize com <strong>recursos</strong> (Laser/US) se necessário
+            </div>
+        </div>
+
+        <!-- SLIDE 5: SIGLAS E CONCEITOS -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Glossário Técnico</div>
+                <div class="slide-number">05</div>
+            </div>
+            
+            <h2>Siglas e Conceitos Fundamentais</h2>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="content-box">
+                        <h3>📍 Pontos Anatômicos</h3>
+                        <ul>
+                            <li><span class="sigla-box">EIAS</span> Espinha Ilíaca Ântero-Superior<br><small style="color: var(--gray);">"Espinha do quadril" - ponto de referência anterior</small></li>
+                            <li><span class="sigla-box">EII</span> Espinha Ilíaca Ântero-Inferior<br><small style="color: var(--gray);">Abaixo da EIAS, origem do reto femoral</small></li>
+                            <li><span class="sigla-box">PSIS</span> Espinha Ilíaca Póstero-Superior<br><small style="color: var(--gray);">Parte posterior do ilío, nível S2</small></li>
+                            <li><span class="sigla-box">TFL</span> Tensor da Fáscia Lata<br><small style="color: var(--gray);">Músculo que tensiona a banda iliotibial</small></li>
+                            <li><span class="sigla-box">ITB</span> Iliotibial Band (Banda Iliotibial)<br><small style="color: var(--gray);">Fáscia lateral da coxa, estabiliza joelho</small></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="content-box">
+                        <h3>⚡ Recursos Terapêuticos</h3>
+                        <ul>
+                            <li><span class="sigla-box">US</span> Ultrassom Terapêutico<br><small style="color: var(--gray);">Ondas mecânicas para aquecimento profundo</small></li>
+                            <li><span class="sigla-box">Laser</span> Laserterapia / Fotobiomodulação<br><small style="color: var(--gray);">Luz infravermelha para reparo celular</small></li>
+                            <li><span class="sigla-box">IASTM</span> Instrument Assisted Soft Tissue Mobilization<br><small style="color: var(--gray);">Liberação com instrumentos (Graston, Hook)</small></li>
+                            <li><span class="sigla-box">J/cm²</span> Joules por centímetro quadrado<br><small style="color: var(--gray);">Dose de energia do laser (4-6 J/cm²)</small></li>
+                            <li><span class="sigla-box">W/cm²</span> Watts por centímetro quadrado<br><small style="color: var(--gray);">Intensidade do ultrassom (0.5-1.0 W/cm²)</small></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box" style="margin-top: 30px;">
+                <h3>🎯 Conceitos Clínicos</h3>
+                <div class="two-columns" style="margin-top: 0;">
+                    <ul>
+                        <li><strong>ROM:</strong> Range of Motion (Arco de Movimento)</li>
+                        <li><strong>Ponto-gatilho:</strong> Nódulo doloroso em músculo que referir dor</li>
+                        <li><strong>Tixotropia:</strong> Propriedade da fáscia de fluidificar com calor/pressão</li>
+                    </ul>
+                    <ul>
+                        <li><strong>Aderência:</strong> União anormal entre camadas fasciais</li>
+                        <li><strong>Deformação mecânica:</strong> Mudança na arquitetura do colágeno</li>
+                        <li><strong>Propriocepção:</strong> Sensibilidade articular e muscular</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: DIA 1 - OMBRO ANATOMIA -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Dia 1 - Módulo 1</div>
+                <div class="slide-number">06</div>
+            </div>
+            
+            <h2>Anatomia Palpatória do Ombro</h2>
+            <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.1em;">09h - 10h | Identificação precisa dos pontos ósseos e musculares</p>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="anatomy-img">
+                        <img src="https://kimi-web-img.moonshot.cn/img/ombrorecife.com.br/bb1073e6b4b20d754da028aa44f486c88b2d032c.jpg" alt="Anatomia do ombro">
+                        <p style="margin-top: 15px; color: var(--gray); font-style: italic;">Vista anterior: músculos e ligamentos do ombro</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="anatomy-points">
+                        <h4>🦴 Pontos de Referência (Ordem de Palpação)</h4>
+                        <ol>
+                            <li><strong>Acrômio:</strong> Extremidade lateral da escápula - "teto" do ombro</li>
+                            <li><strong>Espinha da escápula:</strong> Divisão entre fossas supra e infraespinhal</li>
+                            <li><strong>Cabeça do úmero:</strong> 1/3 lateral do ombro, abaixo do acrômio</li>
+                            <li><strong>Tubérculo maior:</strong> Lateral, inserção supra-espinhal</li>
+                            <li><strong>Tubérculo menor:</strong> Anterior, inserção subescapular</li>
+                            <li><strong>Sulco bicipital:</strong> Entre tubérculos, tendão bicipital</li>
+                            <li><strong>Ângulo inferior:</strong> Escápula nível T7</li>
+                            <li><strong>Clavícula:</strong> Corpo, articulações acromial e esternal</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <span class="science-badge">Técnica de Palpação</span>
+                Sempre palpe <strong>comparando os dois lados</strong>. Use movimentos passivos para confirmar a localização das estruturas ósseas.
+            </div>
+        </div>
+
+        <!-- SLIDE 7: OMBRO - LIBERAÇÃO -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Prática Ombro</div>
+                <div class="slide-number">07</div>
+            </div>
+            
+            <h2>Liberação Fascial do Ombro</h2>
+            
+            <div class="technique-grid">
+                <div class="tech-card" style="border-top-color: #264653;">
+                    <h4>🔵 Liberação Profunda</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Região:</strong> Infra-espinhal, subescapular<br>
+                        <strong>Técnica:</strong> Cotovelo ou punho<br>
+                        <strong>Pressão:</strong> 3-5/10 (moderada a forte)<br>
+                        <strong>Tempo:</strong> 3-5 min até sentir "derretimento"<br>
+                        <strong>Posição:</strong> Decúbito lateral (melhor acesso)
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #2a9d8f;">
+                    <h4>🟢 Liberação Rasa</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Região:</strong> Deltoide, trapézio superior<br>
+                        <strong>Técnica:</strong> Deslizamento da pele sobre fáscia<br>
+                        <strong>Pressão:</strong> 1-2/10 (leve)<br>
+                        <strong>Tempo:</strong> 2-3 minutos<br>
+                        <strong>Objetivo:</strong> Preparar para liberação profunda
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #e76f51;">
+                    <h4>🔴 Laserterapia</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Pontos:</strong> Gatilhos miofasciais<br>
+                        <strong>Dose:</strong> 4-6 J/cm²<br>
+                        <strong>Tempo:</strong> 30s por ponto<br>
+                        <strong>Comprimento:</strong> 808nm (profundo) ou 904nm<br>
+                        <strong>Efeito:</strong> Analgesia, reparo celular
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #6b4c7a;">
+                    <h4>🟣 IASTM</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Região:</strong> Trapézio, supra-espinhal<br>
+                        <strong>Técnica:</strong> Passadas longitudinais<br>
+                        <strong>Pressão:</strong> Moderada (até eritema)<br>
+                        <strong>Repetições:</strong> 5-10 passadas<br>
+                        <strong>Cuidado:</strong> Evite região escapular medial
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #f4a261;">
+                    <h4>🟠 Ultrassom (US)</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Frequência:</strong> 1 MHz (profundo &gt;2cm)<br>
+                        <strong>Intensidade:</strong> 0.8-1.0 W/cm²<br>
+                        <strong>Tempo:</strong> 5 minutos contínuos<br>
+                        <strong>Movimento:</strong> Circular lento (4cm/s)<br>
+                        <strong>Área:</strong> Espaço subacromial
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #8d99ae;">
+                    <h4>⚪ Tração Articular</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Tipo:</strong> Longitudinal do úmero<br>
+                        <strong>Associação:</strong> Oscilação de pequena amplitude<br>
+                        <strong>Séries:</strong> 3 x 30 segundos<br>
+                        <strong>Objetivo:</strong> Aumentar espaço subacromial<br>
+                        <strong>Indicação:</strong> Síndrome do impacto
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: DIA 1 - COTOVELO E PUNHO -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Dia 1 - Módulo 2</div>
+                <div class="slide-number">08</div>
+            </div>
+            
+            <h2>Cotovelo, Punho e Mão</h2>
+            <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.1em;">10h - 12h | Anatomia detalhada e técnicas específicas</p>
+            
+            <div class="two-columns">
+                <div class="content-box">
+                    <h3>🦴 Cotovelo - Pontos Anatômicos</h3>
+                    <ul>
+                        <li><strong>Epicôndilo lateral:</strong> Origem extensores do punho (extensores comuns)</li>
+                        <li><strong>Epicôndilo medial:</strong> Origem flexores do punho (flexores comuns)</li>
+                        <li><strong>Olécrano:</strong> Extremidade proximal da ulna, inserção do tríceps</li>
+                        <li><strong>Fossa olecraniana:</strong> Espaço entre olécrano e úmero</li>
+                        <li><strong>Cabeça radial:</strong> Rotação do antebraço (pronossupinação)</li>
+                    </ul>
+                    
+                    <div style="margin-top: 25px; padding: 20px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 15px; border-left: 5px solid #264653;">
+                        <strong style="color: #264653;">🔵 Liberação Profunda Epicondilite:</strong><br>
+                        Pressão 3-4/10 sobre epicôndilo afetado<br>
+                        Sustentada por 90 segundos<br>
+                        Associe alongamento do grupo muscular
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <h3>🦴 Punho e Mão - Pontos Anatômicos</h3>
+                    <ul>
+                        <li><strong>Estiloides radial e ulnar:</strong> Bordas do punho (limites anatômicos)</li>
+                        <li><strong>Escafóide:</strong> Depressão da "anatomical snuffbox"</li>
+                        <li><strong>Pisiforme:</strong> Base da eminência hipotenar</li>
+                        <li><strong>Retináculo flexor:</strong> "Teto" do túnel do carpo</li>
+                        <li><strong>Eminência tenar:</strong> Músculos polegar</li>
+                        <li><strong>Eminência hipotenar:</strong> Músculos mínimo</li>
+                    </ul>
+                    
+                    <div style="margin-top: 25px; padding: 20px; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 15px; border-left: 5px solid #2a9d8f;">
+                        <strong style="color: #2a9d8f;">🟢 Liberação Rasa Túnel do Carpo:</strong><br>
+                        Deslizamento leve do retináculo flexor<br>
+                        Pressão 1-2/10, movimentos lentos<br>
+                        Associe Laser 808nm, 6 J/cm²
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <span class="science-badge">Atenção Clínica</span>
+                No <strong>túnel do carpo</strong>, libere o retináculo flexor com extrema delicadeza. A associação de <strong>Laser 808nm (6J/cm²)</strong> potencializa os resultados na síndrome do túnel do carpo.
+            </div>
+        </div>
+
+        <!-- SLIDE 9: DIA 1 - COLUNA -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Dia 1 - Módulo 3</div>
+                <div class="slide-number">09</div>
+            </div>
+            
+            <h2>Coluna Cervical e Torácica</h2>
+            <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.1em;">13h - 16h30 | Técnicas especiais e liberação suboccipital</p>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="content-box">
+                        <h3>🦴 Cervical - Pontos Anatômicos</h3>
+                        <ul>
+                            <li><strong>Processos espinhosos:</strong> C1 (áspero) a C7 (mais proeminente)</li>
+                            <li><strong>Processos transversos:</strong> Laterais, contêm artérias vertebrais</li>
+                            <li><strong>Região suboccipital:</strong> Base do crânio, entre occipital e C1-C2</li>
+                            <li><strong>Trapézio superior:</strong> Do ombro ao occipital</li>
+                            <li><strong>Escalenos:</strong> Laterais, origem das vértebras cervicais</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-box">
+                        <h3>🦴 Torácica - Pontos Anatômicos</h3>
+                        <ul>
+                            <li><strong>Processos espinhosos:</strong> T1 a T12 (T1 mais proeminente)</li>
+                            <li><strong>Ângulos das costelas:</strong> Aproximadamente 5cm da coluna</li>
+                            <li><strong>Espinha da escápula:</strong> T3 (raiz) a T7 (base)</li>
+                            <li><strong>Coluna transversa:</strong> Apófises transversas torácicas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="content-box">
+                        <h3>🖐️ Técnica Especial: Liberação Suboccipital</h3>
+                        <p style="margin-bottom: 15px;"><strong>Considerada a "joia da coroa" da terapia manual cervical</strong></p>
+                        
+                        <p style="margin-bottom: 10px;"><strong>Posicionamento:</strong></p>
+                        <ul>
+                            <li>Paciente em <strong>decúbito supino</strong></li>
+                            <li>Flexão cervical leve (queixo aproximado do peito)</li>
+                            <li>Terapeuta na cabeceira</li>
+                        </ul>
+                        
+                        <p style="margin: 15px 0 10px;"><strong>Execução:</strong></p>
+                        <ul>
+                            <li>Dedos (2º e 3º) na base do crânio</li>
+                            <li>Localize o "retângulo suboccipital"</li>
+                            <li>Pressão <strong>3/10</strong>, sustentada <strong>3-5 min</strong></li>
+                            <li>Aguarde a sensação de "derretimento" do tecido</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <span class="science-badge">Neurociência Aplicada</span>
+                A <strong>liberação suboccipital</strong> ativa o núcleo do trato solitário (NTS) no tronco encefálico, promovendo resposta <strong>parasimpática generalizada</strong> → redução do tônus simpático e muscular global.
+            </div>
+        </div>
+
+        <!-- SLIDE 10: DIA 2 - QUADRIL -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Dia 2 - Módulo 4</div>
+                <div class="slide-number">10</div>
+            </div>
+            
+            <h2>Anatomia Palpatória do Quadril</h2>
+            <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.1em;">09h - 10h | Região complexa, palpação precisa essencial</p>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="anatomy-img">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.kenhub.com/1fa9e3a0adb2e698e7c2396372dc2189987572c2.jpg" alt="Músculos do quadril">
+                        <p style="margin-top: 15px; color: var(--gray); font-style: italic;">Vista anterior: músculos do quadril e coxa</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="anatomy-points">
+                        <h4>🦴 Pontos de Referência do Quadril</h4>
+                        <ol>
+                            <li><strong>EIAS:</strong> Espinha Ilíaca Ântero-Superior - "espinha do quadril"</li>
+                            <li><strong>EII:</strong> Espinha Ilíaca Ântero-Inferior - origem do reto femoral</li>
+                            <li><strong>Crista ilíaca:</strong> Borda superior do ilío, fácil palpação</li>
+                            <li><strong>Trocanter maior:</strong> Lateral, inserção dos glúteos médio e mínimo</li>
+                            <li><strong>Tubérculo isquiático:</strong> Inferior, origem dos isquiotibiais</li>
+                            <li><strong>Sínfise púbica:</strong> União anterior dos ossos púbicos</li>
+                            <li><strong>PSIS:</strong> Espinha Ilíaca Póstero-Superior - nível de S2</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="two-columns" style="margin-top: 30px;">
+                <div class="content-box">
+                    <h3>🔵 Liberação Profunda</h3>
+                    <ul>
+                        <li><strong>Glúteo máximo:</strong> Trocanter maior, 3-5 min, cotovelo</li>
+                        <li><strong>Glúteo médio:</strong> Face lateral do quadril, acessível em decúbito lateral</li>
+                        <li><strong>Piriforme:</strong> Profundo, entre sacro e trocanter (supinação interna)</li>
+                        <li><strong>Iliopsoas:</strong> 2cm abaixo e medial à EIAS, paciente supino com flexão de quadril</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h3>🟢 Liberação Rasa</h3>
+                    <ul>
+                        <li><strong>Tensor da fáscia lata (TFL):</strong> Da EIAS ao joelho lateral</li>
+                        <li><strong>Fáscia glútea:</strong> Região superficial dos glúteos</li>
+                        <li><strong>Região inguinal:</strong> Manipulação linfática, pressão muito leve</li>
+                        <li><strong>Banda iliotibial (ITB):</strong> Lateral da coxa, com IASTM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: DIA 2 - QUADRIL PRÁTICA -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Prática Quadril</div>
+                <div class="slide-number">11</div>
+            </div>
+            
+            <h2>Técnicas de Liberação do Quadril</h2>
+            
+            <div class="technique-grid">
+                <div class="tech-card" style="border-top-color: #264653;">
+                    <h4>🔵 Glúteos Profundo</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Posição:</strong> Decúbito lateral (lado a liberar para cima)<br>
+                        <strong>Técnica:</strong> Cotovelo no trocanter maior<br>
+                        <strong>Pressão:</strong> 4-5/10 (forte, sustentada)<br>
+                        <strong>Tempo:</strong> 3-5 min até liberar<br>
+                        <strong>Dica:</strong> Flexione o joelho do paciente para relaxar
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #6b4c7a;">
+                    <h4>🟣 Iliopsoas (Profundo)</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Posição:</strong> Supino, flexão de quadril (90°)<br>
+                        <strong>Localização:</strong> 2cm abaixo e medial à EIAS<br>
+                        <strong>Pressão:</strong> 3-4/10 (profunda, cuidadosa)<br>
+                        <strong>Tempo:</strong> 2-3 minutos<br>
+                        <strong>Cuidado:</strong> Pule se houver suspeita de aneurisma
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #2a9d8f;">
+                    <h4>🟢 TFL e Banda Iliotibial</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Região:</strong> Da EIAS ao joelho lateral<br>
+                        <strong>Técnica:</strong> Deslizamento lateral com antebraço<br>
+                        <strong>Pressão:</strong> 2-3/10 (moderada)<br>
+                        <strong>Associação:</strong> IASTM na ITB<br>
+                        <strong>Indicação:</strong> Síndrome da banda iliotibial
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #e76f51;">
+                    <h4>🔴 Laser no Quadril</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Pontos:</strong> Trocanter, TFL, origem glútea<br>
+                        <strong>Dose:</strong> 4-6 J/cm² por ponto<br>
+                        <strong>Tempo:</strong> 30s por ponto<br>
+                        <strong>Total:</strong> 6-9 pontos (3-4 min)<br>
+                        <strong>Comprimento:</strong> 808nm (melhor penetração)
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #f4a261;">
+                    <h4>🟠 Ultrassom (US)</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Frequência:</strong> 1 MHz (profundo)<br>
+                        <strong>Intensidade:</strong> 1.0 W/cm²<br>
+                        <strong>Área:</strong> Trocanter e região glútea profunda<br>
+                        <strong>Tempo:</strong> 5 minutos<br>
+                        <strong>Movimento:</strong> Circular lento, contínuo
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="border-top-color: #8d99ae;">
+                    <h4>⚪ Tração do Quadril</h4>
+                    <p style="font-size: 0.95em; margin: 15px 0; line-height: 1.6;">
+                        <strong>Posição:</strong> Decúbito, extremidade da maca<br>
+                        <strong>Técnica:</strong> Tração longitudinal do fêmur<br>
+                        <strong>Associação:</strong> Rotação interna e externa<br>
+                        <strong>Séries:</strong> 3 x 30 segundos<br>
+                        <strong>Objetivo:</strong> Espaço articular, hidratação
+                    </p>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <span class="science-badge">Evidência Clínica</span>
+                <strong>Liberação do iliopsoas</strong> associada a exercícios de extensão de quadril demonstra aumento significativo do arco de movimento (Vaughn et al., 2024)
+            </div>
+        </div>
+
+        <!-- SLIDE 12: DIA 2 - COXA POSTERIOR -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Dia 2 - Módulo 5</div>
+                <div class="slide-number">12</div>
+            </div>
+            
+            <h2>Joelho e Coxa Posterior</h2>
+            <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.1em;">10h - 12h | Isquiotibiais e região poplítea</p>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="anatomy-img">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.andersonluizdeoliveira.com.br/b0058bea7f7e1c173df18cf5ca417e62cfdbbeb3.png" alt="Músculos posteriores da coxa">
+                        <p style="margin-top: 15px; color: var(--gray); font-style: italic;">Isquiotibiais: semitendíneo, semimembranoso e bíceps femoral</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="anatomy-points">
+                        <h4>🦴 Anatomia da Coxa Posterior</h4>
+                        <ol>
+                            <li><strong>Isquio (tubérculo isquiático):</strong> Origem comum dos isquiotibiais</li>
+                            <li><strong>Semitendíneo:</strong> Medial, inserção na pata de ganso</li>
+                            <li><strong>Semimembranoso:</strong> Profundo ao semitendíneo, medial</li>
+                            <li><strong>Bíceps femoral:</strong> Lateral, cabeça longa (isquio) e curta (fêmur)</li>
+                            <li><strong>Espaço poplíteo:</strong> Região posterior do joelho (loja dos gêmeos)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="two-columns" style="margin-top: 30px;">
+                <div class="content-box">
+                    <h3>🦴 Joelho - Pontos Anatômicos</h3>
+                    <ul>
+                        <li><strong>Côndilos femorais:</strong> Medial e lateral (palpáveis com joelho flexionado)</li>
+                        <li><strong>Tuberosidade da tíbia:</strong> Inserção do tendão patelar</li>
+                        <li><strong>Linha articular:</strong> Espaço entre fêmur e tíbia</li>
+                        <li><strong>Cabeça da fíbula:</strong> Lateral, ligamento colateral lateral</li>
+                        <li><strong>Espaço poplíteo:</strong> Posterior, contém vasos e nervos</li>
+                    </ul>
+                    
+                    <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); border-radius: 15px; border-left: 5px solid #c62828;">
+                        <strong style="color: #c62828;">⚠️ Atenção na Poplítea:</strong><br>
+                        Artéria poplítea profunda. Liberação apenas superficial (1-2/10) e com conhecimento anatômico preciso.
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <h3>🖐️ Técnicas de Liberação</h3>
+                    
+                    <p style="margin-bottom: 10px;"><strong>🔵 Isquiotibiais Profundo:</strong></p>
+                    <ul>
+                        <li>Posição: Prono ou decúbito lateral</li>
+                        <li>Técnica: Cotovelo na origem (tubérculo isquiático)</li>
+                        <li>Deslize distalmente até a inserção</li>
+                        <li>Pressão 3-4/10, sustentada</li>
+                    </ul>
+                    
+                    <p style="margin: 15px 0 10px;"><strong>🔵 Sóleo Profundo:</strong></p>
+                    <ul>
+                        <li>Entre as cabeças do gastrocnêmio</li>
+                        <li>Pressão profunda 3-4/10</li>
+                        <li>Essencial para flexão plantar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: DIA 2 - TORNOZELO -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Dia 2 - Módulo 6</div>
+                <div class="slide-number">13</div>
+            </div>
+            
+            <h2>Tornozelo e Pé</h2>
+            <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.1em;">13h - 16h30 | Fascite plantar e anatomia do retropé</p>
+            
+            <div class="two-columns">
+                <div class="content-box">
+                    <h3>🦴 Pontos Anatômicos do Tornozelo e Pé</h3>
+                    <ul>
+                        <li><strong>Maléolos:</strong> Medial (tíbia) e lateral (fíbula) - "tornozelos"</li>
+                        <li><strong>Tendão calcâneo:</strong> Inserção do tríceps sural (gastrocnêmio + sóleo)</li>
+                        <li><strong>Navicular:</strong> Tuberosidade medial, fácil palpação</li>
+                        <li><strong>Cuneiformes:</strong> 1º, 2º e 3º (mediais)</li>
+                        <li><strong>Cubóide:</strong> Lateral, base do 5º metatarso</li>
+                        <li><strong>Calcâneo:</strong> Tuberosidade posterior (calcanhar)</li>
+                        <li><strong>Aponeurose plantar:</strong> Fascia plantar (arco longitudinal)</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h3>🖐️ Protocolo Fascite Plantar</h3>
+                    
+                    <p style="margin-bottom: 15px;"><strong>Sequência terapêutica comprovada:</strong></p>
+                    <ol>
+                        <li><strong>Liberação profunda:</strong> Calcâneo, 3 min, pressão 3-4/10</li>
+                        <li><strong>Laser:</strong> 808nm, 6 J/cm², 3 pontos na inserção</li>
+                        <li><strong>Liberação rasa:</strong> Fascia plantar completa, 2-3 min</li>
+                        <li><strong>Alongamento:</strong> Gastrocnêmio e sóleo sustentado (30s x 3)</li>
+                    </ol>
+                    
+                    <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-radius: 15px; border-left: 5px solid #f57c00;">
+                        <strong style="color: #e65100;">🟠 Retromaleolar:</strong><br>
+                        Liberação rasa do nervo tibial posterior. Pressão 1-2/10, mobilização do retináculo.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <span class="science-badge">Protocolo Comprovado</span>
+                <strong>Fascite plantar:</strong> Liberação profunda + Laser + Alongamento = Melhora significativa em 4-6 sessões (Saban et al., 2014)
+            </div>
+        </div>
+
+        <!-- SLIDE 14: INTEGRAÇÃO -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">Integração Clínica</div>
+                <div class="slide-number">14</div>
+            </div>
+            
+            <h2>Raciocínio Clínico e Fluxo de Atendimento</h2>
+            
+            <div class="decision-tree">
+                <div class="decision-step">
+                    <div class="decision-number">1</div>
+                    <div class="decision-text"><strong>Avaliação:</strong> História completa + Inspeção + Palpação sistemática (compare os lados)</div>
+                </div>
+                
+                <div class="arrow-down">↓</div>
+                
+                <div class="decision-step">
+                    <div class="decision-number">2</div>
+                    <div class="decision-text"><strong>Identificação:</strong> Qual camada está restrita? Superficial (pele/subcutâneo) ou Profunda (músculo/fáscia)?</div>
+                </div>
+                
+                <div class="arrow-down">↓</div>
+                
+                <div class="decision-step">
+                    <div class="decision-number">3</div>
+                    <div class="decision-text"><strong>Escolha da técnica:</strong> Rasa (1-2/10) → Profunda (3-5/10) → Recursos (Laser/US) se necessário</div>
+                </div>
+                
+                <div class="arrow-down">↓</div>
+                
+                <div class="decision-step">
+                    <div class="decision-number">4</div>
+                    <div class="decision-text"><strong>Execução:</strong> Posicionamento adequado + Pressão progressiva + Tempo suficiente (até liberação)</div>
+                </div>
+                
+                <div class="arrow-down">↓</div>
+                
+                <div class="decision-step">
+                    <div class="decision-number">5</div>
+                    <div class="decision-text"><strong>Reavaliação:</strong> Compare antes/depois (ROM, dor, funcionalidade). Documente!</div>
+                </div>
+                
+                <div class="arrow-down">↓</div>
+                
+                <div class="decision-step">
+                    <div class="decision-number">6</div>
+                    <div class="decision-text"><strong>Prescrição:</strong> Exercícios complementares + Orientações ao paciente + Plano de tratamento</div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <span class="science-badge">Lembre-se Sempre</span>
+                A <strong>fáscia é contínua</strong> do crânio aos pés! Liberar o quadril pode melhorar o ombro. <strong>Pense globalmente, age localmente.</strong>
+            </div>
+        </div>
+    </div>
+    
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevSlide()">◀ Anterior</button>
+        <button class="nav-btn" onclick="nextSlide()">Próximo ▶</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) currentSlide = 0;
+            if (n < 0) currentSlide = totalSlides - 1;
+            
+            slides[currentSlide].classList.add('active');
+            updateProgressBar();
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+        
+        function prevSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+        
+        function updateProgressBar() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+        
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextSlide();
+            if (touchEndX - touchStartX > 50) prevSlide();
+        });
+        
+        updateProgressBar();
+    </script>
+</body>
+</html>
